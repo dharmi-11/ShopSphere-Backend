@@ -79,6 +79,7 @@ DATABASE_NAME=shopsphere
 DATABASE_SSL=false
 DB_SYNCHRONIZE=true
 DB_TYPE=postgres
+RUN_SEED_ON_BOOT=false
 
 JWT_SECRET=shopsphere-secret-key
 JWT_EXPIRES_IN=7d
@@ -165,8 +166,9 @@ npm run start:prod
 ```
 
 5. Add your Render PostgreSQL `DATABASE_URL`.
-6. Add `FRONTEND_URL` with your Vercel frontend URL.
-7. Open Swagger after deploy at:
+6. For a first demo deployment on Render, use the internal Render database URL, set `DATABASE_SSL=false`, `DB_SYNCHRONIZE=true`, and `RUN_SEED_ON_BOOT=true`.
+7. Add `FRONTEND_URL` with your Vercel frontend URL.
+8. Open Swagger after deploy at:
 
 ```text
 https://your-render-url.onrender.com/api/docs
@@ -182,8 +184,12 @@ https://your-render-url.onrender.com/api/docs
 
 ## GitHub And Live Link Placeholders
 
-- GitHub Repo: `ADD_BACKEND_GITHUB_LINK_HERE`
-- Live API: `ADD_BACKEND_RENDER_LINK_HERE`
+- GitHub Repo: [https://github.com/dharmi-11/ShopSphere-Backend](https://github.com/dharmi-11/ShopSphere-Backend)
+- Render Service URL: [https://shopsphere-backend-p3eu.onrender.com/api](https://shopsphere-backend-p3eu.onrender.com/api)
+- Swagger URL: [https://shopsphere-backend-p3eu.onrender.com/api/docs](https://shopsphere-backend-p3eu.onrender.com/api/docs)
+
+Deployment note:
+The Render service URL has already been created. If the API is not responding yet, update the Render environment to use the internal database URL, set `DATABASE_SSL=false`, keep `DB_SYNCHRONIZE=true`, set `RUN_SEED_ON_BOOT=true`, and redeploy once.
 
 ## College-Friendly Explanation
 

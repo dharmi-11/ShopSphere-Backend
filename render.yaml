@@ -19,11 +19,13 @@ services:
           name: shopsphere-postgres
           property: connectionString
       - key: DATABASE_SSL
-        value: true
-      - key: DB_SYNCHRONIZE
         value: false
+      - key: DB_SYNCHRONIZE
+        value: true
       - key: DB_TYPE
         value: postgres
+      - key: RUN_SEED_ON_BOOT
+        value: true
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_EXPIRES_IN

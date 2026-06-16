@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule } from './app.module';
+import { SeedService } from './seed/seed.service';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -35,6 +36,10 @@ async function bootstrap() {
   });
 
   const port = Number(process.env.PORT ?? 4000);
+  if (process.env.RUN_SEED_ON_BOOT === 'true') {
+    const seedService = app.get(SeedService);
+    await seedService.seed();
+  }
   await app.listen(port);
 }
 void bootstrap();
